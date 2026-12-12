@@ -1,7 +1,8 @@
 @import '@fontsource-variable/dm-sans';
 @import '@fontsource/ibm-plex-mono/400.css';
-@import './landscape.css';
+@import './gallery.css';
 @import './portfolio.css';
+@import './exhibit.css';
 
 :root {
   --paper: #f7f5ee;

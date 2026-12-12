@@ -13,13 +13,13 @@ export function Contact({ lang }: { lang: Language }) {
       await navigator.clipboard.writeText(identity.email);
       set(es ? 'Correo copiado' : 'Email copied');
     } catch {
-      set(es ? 'Seleccioná el correo para copiarlo' : 'Select the email address to copy it');
+      set(es ? 'Selecciona el correo para copiarlo' : 'Select the email address to copy it');
     }
   }
   return (
     <footer className="contact" id="contact">
       <div className="wrap">
-        <p className="eyebrow">{es ? '¿Tenés un proyecto en mente?' : 'Have a project in mind?'}</p>
+        <p className="eyebrow">{es ? '¿Tienes un proyecto en mente?' : 'Have a project in mind?'}</p>
         <h2>
           <a href={'mailto:' + identity.email + '?subject=' + encodeURIComponent(subject)}>
             {es ? 'Hablemos' : 'Let’s talk'}

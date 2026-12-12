@@ -6,7 +6,8 @@ for (const lang of ['es', 'en']) {
     await page.goto('/' + lang);
     await page.evaluate(() => document.fonts.ready);
     for (const width of [
-      320, 360, 375, 390, 393, 412, 414, 430, 600, 700, 768, 849, 850, 900, 1024, 1280, 1440, 1920, 2560,
+      320, 345, 360, 375, 390, 393, 412, 414, 430, 600, 700, 768, 849, 850, 900, 1020, 1021, 1024, 1280,
+      1440, 1920, 2560,
     ]) {
       await page.setViewportSize({ width, height: width < 850 ? 844 : 900 });
       const layout = await page.evaluate(() => {
@@ -22,7 +23,7 @@ for (const lang of ['es', 'en']) {
           ].every(
             (el) => el.getBoundingClientRect().right <= innerWidth && el.getBoundingClientRect().left >= 0,
           ),
-          top: box('.sun').top - box('.vista').top,
+          top: box('.disc').top - box('.vista').top,
           button: box('.actions').bottom,
           menu: box('.menu').width,
         };
@@ -30,7 +31,7 @@ for (const lang of ['es', 'en']) {
       expect(layout.overflow, 'overflow ' + width).toBe(false);
       expect(layout.collision, 'header ' + width).toBe(false);
       expect(layout.text, 'text ' + width).toBe(true);
-      expect(layout.top, 'sun ' + width).toBeGreaterThanOrEqual(0);
+      expect(layout.top, 'disc ' + width).toBeGreaterThanOrEqual(0);
       expect(layout.button, 'action ' + width).toBeLessThan(844);
       expect(layout.menu > 0).toBe(width < 850);
     }

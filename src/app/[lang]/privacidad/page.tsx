@@ -32,15 +32,15 @@ export default async function PrivacyPage({ params }: Params) {
     ? [
         [
           'Contacto por correo',
-          'Los enlaces de contacto abren tu aplicación de correo y preparan un mensaje con un asunto sugerido. Esta página no recopila ni almacena el contenido de ese mensaje. El correo solo se envía cuando elegís enviarlo desde tu aplicación.',
+          'Los enlaces de contacto abren tu aplicación de correo y preparan un mensaje con un asunto sugerido. Esta página no recopila ni almacena el contenido de ese mensaje. El correo solo se envía cuando eliges enviarlo desde tu aplicación.',
         ],
         [
           'Estadísticas opcionales',
-          'Si la medición está activada, Google Analytics 4 solo se carga cuando elegís «Aceptar medición». Puede utilizar cookies o identificadores para analizar visitas. Si elegís «No, gracias», no se carga el script de Analytics. Tu decisión se guarda en el almacenamiento local de este navegador.',
+          'Si la medición está activada, Google Analytics 4 solo se carga cuando eliges «Aceptar medición». Puede utilizar cookies o identificadores para analizar visitas. Si eliges «No, gracias», no se carga el script de Analytics. Tu decisión se guarda en el almacenamiento local de este navegador.',
         ],
         [
           'Cambiar la decisión',
-          'Podés borrar los datos del sitio desde la configuración de tu navegador. La próxima vez que visites la página, podrás elegir de nuevo.',
+          'Puedes borrar los datos del sitio desde la configuración de tu navegador. La próxima vez que visites la página, podrás elegir de nuevo.',
         ],
       ]
     : [
@@ -106,7 +106,7 @@ export default async function PrivacyPage({ params }: Params) {
               GitHub
             </a>
           </nav>
-          <small>© {new Date().getFullYear()} / San Juan, Argentina</small>
+          <small>© {new Date().getFullYear()} / Agustín Wojtyszyn</small>
         </div>
       </footer>
     </main>

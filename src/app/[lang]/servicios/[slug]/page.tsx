@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: Params) {
     serviceType: t.metaTitle,
     url: siteUrl + '/' + lang + '/servicios/' + slug,
     provider: { '@id': siteUrl + '/#person' },
-    areaServed: { '@type': 'Country', name: 'Argentina' },
+    areaServed: 'Worldwide',
   };
   return (
     <main id="main" className="at-page at-detail">
@@ -60,7 +60,7 @@ export default async function ServicePage({ params }: Params) {
         <p className="at-detail-lead">{t.intro}</p>
         <div className="at-detail-baseline">
           <span>{t.tag}</span>
-          <span>Agustín Wojtyszyn / {es ? 'San Juan, Argentina' : 'San Juan, Argentina'}</span>
+          <span>Agustín Wojtyszyn / Full Stack</span>
         </div>
       </header>
       <script
@@ -117,7 +117,7 @@ export default async function ServicePage({ params }: Params) {
         </div>
       </section>
       <aside className="at-detail-related at-width">
-        <p>{es ? 'Explorá otros servicios' : 'Explore other services'}</p>
+        <p>{es ? 'Explora otros servicios' : 'Explore other services'}</p>
         <nav aria-label={es ? 'Otros servicios' : 'Related services'}>
           {serviceSlugs
             .filter((item) => item !== slug)
@@ -132,7 +132,7 @@ export default async function ServicePage({ params }: Params) {
       <section className="at-detail-convert">
         <div className="at-width">
           <p className="at-section-index">{es ? 'Demos el primer paso' : 'Let’s get started'}</p>
-          <h2>{es ? '¿Qué necesitás para empezar?' : 'What do you need to get started?'}</h2>
+          <h2>{es ? '¿Qué necesitas para empezar?' : 'What do you need to get started?'}</h2>
           <div className="at-detail-convert-actions">
             <Link className="at-action at-action--primary" href={'/' + lang + '#contact'}>
               {es ? 'Solicitar presupuesto' : 'Request a quote'}
@@ -161,7 +161,7 @@ export default async function ServicePage({ params }: Params) {
               GitHub
             </a>
           </nav>
-          <small>© {new Date().getFullYear()} / San Juan, Argentina</small>
+          <small>© {new Date().getFullYear()} / Agustín Wojtyszyn</small>
         </div>
       </footer>
     </main>

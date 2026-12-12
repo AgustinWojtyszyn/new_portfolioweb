@@ -1,18 +1,17 @@
-# AW · Estampas de San Juan
+# AW · Gravedad
 
-La primera pantalla funciona como una estampa de la provincia donde trabaja Agustín. La firma AW, el nombre, el oficio y el enlace a proyectos tienen prioridad. El visitante puede recorrer Los Andes, Ischigualasto y Cuesta del Viento a su ritmo. Son interpretaciones gráficas de los paisajes, sin pretensión de precisión topográfica.
+La misma órbita atraviesa tres escalas. Un astronauta, una ballena y un objetivo fotográfico se suspenden frente a un disco de color. La tipografía y las coordenadas permanecen fijas al cambiar de escena.
 
 ## Composición
 
-- Papel cálido #f7f5ee, tinta #191916 y bermellón #fa4725. El acento enlaza el punto del monograma, los títulos y el sol. Para botones con texto claro se usa un rojo más oscuro.
-- DM Sans variable para títulos y lectura. IBM Plex Mono para datos y rótulos. Ambas se sirven con la aplicación.
-- En teléfono, la estampa queda bajo el texto. En escritorio, la pendiente deja espacio para el nombre a la izquierda.
-- Las seis portadas de proyectos son estudios geométricos construidos en SVG. Cada página de caso mantiene su estampa durante la transición en navegadores compatibles.
-- Las imágenes de public/prints contienen una zona transparente para desplazar el sol detrás del relieve. Se entrega una variante de 800 píxeles hasta 600 píxeles de ancho de pantalla. Cada nueva escena se carga bajo demanda.
+- Papel cálido #f7f5ee, tinta #191916 y bermellón #fa4725. DM Sans variable para títulos y lectura. IBM Plex Mono para rótulos. Las dos familias se sirven con la aplicación.
+- En teléfono el arte ocupa su propio espacio debajo de las acciones. En horizontal se sitúa a la derecha. Cada escena utiliza una silueta transparente WebP en dos tamaños y formas vectoriales independientes.
+- ServiFood y EP GESTIÓN tienen capturas de los componentes reales con datos de prueba en escritorio y móvil. El visor permite cambiar de formato y consultar la resolución original. Las fotos del juego de conducción son fotogramas del proyecto.
+- La vista previa de Somewhere in the Dunes es un fotograma del minijuego web. La simulación utiliza pasos de 1/120 s, un recorrido de 300 m y doce luces. El giro de pantalla cambia el encuadre sin modificar la física.
 
 ## Interacción
 
-Los botones de paisaje admiten teclado y el gesto horizontal respeta el desplazamiento vertical y el zoom. La animación de las portadas se vincula al desplazamiento nativo. Con movimiento reducido se desactivan las transiciones y el paralaje. Sin JavaScript siguen disponibles el menú, los casos, las preguntas frecuentes y el correo.
+Los botones de la galería admiten teclado. El gesto horizontal respeta el desplazamiento vertical y el zoom. Con movimiento reducido se desactivan las transiciones y el paralaje. Las ventanas modales devuelven el foco al cerrarse. El juego se inicia bajo demanda, permite pausar y se detiene si la pestaña pierde el foco. Sin JavaScript siguen disponibles el menú, los casos, las preguntas frecuentes y el correo.
 
 ## Referencias de interacción
 

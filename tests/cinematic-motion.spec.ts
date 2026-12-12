@@ -3,25 +3,25 @@ import { test, expect } from '@playwright/test';
 test('only loads a single print until requested and supports touch and keyboard', async ({ page }) => {
   const prints = new Set<string>();
   page.on('request', (r) => {
-    if (r.url().includes('/prints/')) prints.add(new URL(r.url()).pathname);
+    if (r.url().includes('/kinetic/')) prints.add(new URL(r.url()).pathname);
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/es');
   await expect(page.locator('.current img')).toHaveJSProperty('complete', true);
-  expect([...prints]).toEqual(['/prints/andes-sm.webp']);
+  expect([...prints]).toEqual(['/kinetic/orbit-sm.webp']);
   await page
     .locator('.scene')
     .dispatchEvent('touchstart', { touches: [{ identifier: 1, clientX: 300, clientY: 600 }] });
   await page
     .locator('.scene')
     .dispatchEvent('touchend', { changedTouches: [{ identifier: 1, clientX: 40, clientY: 600 }] });
-  await expect(page.locator('.plates')).toContainText('Ischigualasto');
-  await page.getByRole('button', { name: 'Paisaje siguiente' }).press('Enter');
-  await expect(page.locator('.plates')).toContainText('Cuesta del Viento');
-  await page.getByRole('button', { name: 'Paisaje siguiente' }).click();
-  await expect(page.locator('.plates')).toContainText('Andes');
-  await page.getByRole('button', { name: 'Paisaje anterior' }).click();
-  await expect(page.locator('.plates')).toContainText('Cuesta del Viento');
+  await expect(page.locator('.plates')).toContainText('Inmersión');
+  await page.getByRole('button', { name: 'Escena siguiente' }).press('Enter');
+  await expect(page.locator('.plates')).toContainText('Enfoque');
+  await page.getByRole('button', { name: 'Escena siguiente' }).click();
+  await expect(page.locator('.plates')).toContainText('Órbita');
+  await page.getByRole('button', { name: 'Escena anterior' }).click();
+  await expect(page.locator('.plates')).toContainText('Enfoque');
 });
 
 test('mobile menu closes on Escape and follows section links', async ({ page }) => {

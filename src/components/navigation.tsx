@@ -12,6 +12,7 @@ export function Navigation({ lang }: { lang: Language }) {
   const es = lang === 'es';
   const links = [
     ['work', es ? 'Proyectos' : 'Projects'],
+    ['games', es ? 'Juegos' : 'Games'],
     ['services', es ? 'Servicios' : 'Services'],
     ['about', es ? 'Sobre mí' : 'About'],
   ];

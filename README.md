@@ -1,6 +1,6 @@
 # Agustín Wojtyszyn · Portfolio
 
-Sitio bilingüe de desarrollo Full Stack en San Juan, Argentina. Next.js, React y TypeScript. La portada, los servicios, los casos y la página de privacidad se generan como HTML estático.
+Sitio bilingüe de desarrollo Full Stack. Next.js, React y TypeScript. La portada, los servicios, los casos y la página de privacidad se generan como HTML estático.
 
 ## Desarrollo
 
@@ -9,8 +9,10 @@ Usar Node 22 o superior. Instalar con `npm ci` y ejecutar `npm run dev`. La raí
 ## Dónde editar
 
 - `src/sections/portfolio.tsx` contiene la portada, los servicios resumidos y la presentación personal.
-- `src/components/landscape.tsx` compone las estampas de San Juan, la hora local y los controles.
-- `src/components/work.tsx` define el índice de obras y los grabados geométricos SVG.
+- `src/components/gallery.tsx` compone la galería Órbita, Inmersión y Enfoque.
+- `src/components/work.tsx` define los cuatro casos y la selección de juegos.
+- `src/components/exhibit.tsx` presenta capturas y simulaciones locales de pedidos, mantenimiento y revisión de documentos.
+- `src/components/dunes.tsx` abre el minijuego en `#games`. Su motor de Canvas 2D se carga al abrir la demo. El código de Android se mantiene en su propio repositorio.
 - `src/content/projects.ts` y `src/content/seo-services.ts` contienen los textos bilingües de los casos y los servicios.
 - `src/lib/site.ts` centraliza identidad, enlaces y dominio canónico.
 - `src/app/base.css` importa las hojas de la portada. Las páginas internas usan también `studio-detail.css`.
@@ -29,4 +31,4 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-También se puede usar un Chromium local indicando la ruta del ejecutable en CHROMIUM_PATH. Las pruebas de navegador arrancan la compilación de producción en el puerto 3100. Revisar además los tres paisajes, la legibilidad de la tipografía y los cambios de página en un teléfono.
+También se puede usar un Chromium local indicando la ruta del ejecutable en CHROMIUM_PATH. Las pruebas de navegador arrancan la compilación de producción en el puerto 3100. Revisar además las tres escenas, la legibilidad de la tipografía y los cambios de página en un teléfono.

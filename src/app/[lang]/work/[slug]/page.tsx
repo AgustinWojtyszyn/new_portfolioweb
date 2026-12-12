@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { projects } from '@/content/projects';
 import { isLanguage, projectName } from '@/lib/site';
-import { Print } from '@/components/work';
+import { Stage } from '@/components/work';
 import { Arrow } from '@/components/symbols';
 import { Contact } from '@/components/contact';
-import Image from 'next/image';
+import { Workflow } from '@/components/exhibit';
 import '@/app/studio-detail.css';
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
@@ -45,7 +45,8 @@ export default async function CaseStudy({ params }: Params) {
     [es ? 'Qué desarrollé' : 'What I built', t.system],
     [es ? 'Resultado' : 'Outcome', t.impact],
   ];
-  const next = projects[(projects.indexOf(item) + 1) % projects.length];
+  const order = ['servifood-orders', 'ep-consultora-sgi', 'servifood-analytics', 'servifood-tracking'];
+  const nextSlug = order[(order.indexOf(slug) + 1) % order.length];
   return (
     <main id="main" className="case">
       <header className="wrap case-head">
@@ -61,7 +62,7 @@ export default async function CaseStudy({ params }: Params) {
           </h1>
           <p className="detail-lead">{t.summary}</p>
         </div>
-        <Print slug={slug} />
+        <Stage slug={slug} lang={lang} />
       </header>
       <article className="wrap story">
         {chapters.map(([title, body]) => (
@@ -70,23 +71,8 @@ export default async function CaseStudy({ params }: Params) {
             <p>{body}</p>
           </section>
         ))}
-        {slug === 'servifood-analytics' && (
-          <figure>
-            <Image
-              unoptimized
-              width={1200}
-              height={800}
-              src="/portfolio-evidence/servifood-quality-charts.webp"
-              alt={
-                es
-                  ? 'Panel con gráficos de desvíos por área y categoría'
-                  : 'Dashboard showing deviations by area and category'
-              }
-            />
-            <figcaption className="micro">
-              {es ? 'Captura de la aplicación' : 'Application screenshot'} / ServiFood Analytics
-            </figcaption>
-          </figure>
+        {(slug === 'servifood-orders' || slug === 'ep-consultora-sgi') && (
+          <Workflow lang={lang} order={slug === 'servifood-orders'} />
         )}
         <details>
           <summary>{es ? 'Detalles técnicos' : 'Technical details'}</summary>
@@ -103,9 +89,9 @@ export default async function CaseStudy({ params }: Params) {
             </div>
           ))}
         </details>
-        <a className="next" href={'/' + lang + '/work/' + next.slug}>
+        <a className="next" href={'/' + lang + '/work/' + nextSlug}>
           <small className="micro">{es ? 'Siguiente proyecto' : 'Next project'}</small>
-          <span>{projectName(next.slug, next.name)}</span>
+          <span>{projectName(nextSlug)}</span>
           <Arrow direction="right" />
         </a>
       </article>

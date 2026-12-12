@@ -17,11 +17,11 @@ export async function generateMetadata({
   if (!isLanguage(lang)) notFound();
   const es = lang === 'es';
   const title = es
-    ? 'Desarrollo web en San Juan | Agustín Wojtyszyn'
-    : 'Web Developer in Argentina | Agustín Wojtyszyn';
+    ? 'Desarrollador Full Stack | Agustín Wojtyszyn'
+    : 'Full Stack Developer | Agustín Wojtyszyn';
   const description = es
-    ? 'Diseño y desarrollo páginas web profesionales, aplicaciones a medida y automatizaciones para comercios, profesionales y empresas. San Juan, Argentina. Pedí presupuesto.'
-    : 'Custom websites, business applications and workflow automation by Agustín Wojtyszyn, an independent web developer based in San Juan, Argentina. Get in touch.';
+    ? 'Desarrollador Full Stack. Diseño sistemas empresariales, aplicaciones web y videojuegos. Conoce mi trabajo con ServiFood y EP GESTIÓN.'
+    : 'Full Stack developer building enterprise software, web applications and games. Explore my work for ServiFood and EP GESTIÓN.';
   const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
   return {
     metadataBase: new URL(siteUrl),
@@ -30,8 +30,8 @@ export async function generateMetadata({
     alternates: { canonical: '/' + lang, languages: { es: '/es', en: '/en', 'x-default': '/es' } },
     openGraph: {
       type: 'website',
-      locale: es ? 'es_AR' : 'en_US',
-      alternateLocale: es ? 'en_US' : 'es_AR',
+      locale: es ? 'es_ES' : 'en_US',
+      alternateLocale: es ? 'en_US' : 'es_ES',
       siteName: 'Agustín Wojtyszyn',
       title,
       description,
@@ -41,7 +41,7 @@ export async function generateMetadata({
           url: '/share.jpg',
           width: 1200,
           height: 630,
-          alt: es ? 'Páginas web y aplicaciones a medida' : 'Custom websites and applications',
+          alt: es ? 'Agustín Wojtyszyn · Astronauta en órbita' : 'Agustín Wojtyszyn · Astronaut in orbit',
         },
       ],
     },
@@ -72,7 +72,7 @@ export default async function LanguageLayout({
         '@id': siteUrl + '/#website',
         name: 'Agustín Wojtyszyn',
         url: siteUrl,
-        inLanguage: ['es-AR', 'en-US'],
+        inLanguage: ['es', 'en-US'],
         publisher: { '@id': siteUrl + '/#person' },
       },
       {
@@ -86,12 +86,6 @@ export default async function LanguageLayout({
             ? 'Desarrollo de páginas web, aplicaciones a medida y automatización de procesos.'
             : 'Professional websites, custom business applications and workflow automation.',
         email: 'mailto:' + identity.email,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'San Juan',
-          addressRegion: 'San Juan',
-          addressCountry: 'AR',
-        },
         sameAs: [identity.github, identity.linkedin],
       },
     ],

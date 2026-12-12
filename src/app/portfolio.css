@@ -1,54 +1,8 @@
 .work,
+#work,
 .contact {
   background: var(--ink);
   color: var(--paper);
-}
-.collection {
-  display: grid;
-  gap: 44px clamp(20px, 3.2vw, 64px);
-  margin-top: clamp(38px, 5vw, 96px);
-}
-.cover {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  color: var(--ink);
-}
-.cover > svg {
-  width: 100%;
-  transition: transform 1s var(--ease);
-}
-.cover span,
-.cover b {
-  position: absolute;
-  top: 6%;
-  font: 12px var(--mono);
-}
-.cover span {
-  left: 4%;
-}
-.cover b {
-  right: 4%;
-  font-size: 20px;
-  line-height: 1;
-}
-.caption {
-  display: grid;
-  grid-template-columns: auto 32px;
-  align-items: center;
-  gap: 6px;
-  padding-top: 20px;
-}
-.caption p {
-  color: #c5c4bc;
-  line-height: 1.4;
-  font-size: clamp(15px, 1.2vw, 21px);
-}
-.caption .arrow {
-  grid-area: 1/2/3/3;
-  justify-self: end;
-  width: 30px;
-  height: 30px;
 }
 .offers h2 {
   margin-bottom: 0.65em;
@@ -146,16 +100,6 @@
   margin-left: auto;
 }
 @media (min-width: 760px) {
-  .collection {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 5vw;
-  }
-  .collection > a:nth-child(even) {
-    transform: translateY(5vw);
-  }
-  .collection {
-    padding-bottom: 5vw;
-  }
   .offers article a {
     grid-template-columns: 6% 40% 1fr 7%;
     padding: 3.5vw 0;
@@ -185,9 +129,6 @@
   }
 }
 @media (hover: hover) {
-  .collection a:hover .cover > svg {
-    transform: scale(1.14) rotate(9deg);
-  }
   .collection a:hover .arrow,
   .offers article a:hover .arrow,
   .contact h2 a:hover .arrow {
@@ -205,23 +146,6 @@
   .mail a:hover {
     text-decoration: underline;
     text-underline-offset: 0.22em;
-  }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .figure {
-      animation: unfold linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 70%;
-    }
-    @keyframes unfold {
-      from {
-        transform: rotate(-16deg) scale(0.84);
-      }
-      to {
-        transform: rotate(0) scale(1);
-      }
-    }
   }
 }
 @view-transition {

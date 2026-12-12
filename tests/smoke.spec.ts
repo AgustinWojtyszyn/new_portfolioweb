@@ -10,7 +10,9 @@ test('bilingual full stack offer, contacts and privacy', async ({ page }) => {
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('h1')).toContainText('Wojtyszyn');
     await expect(page.locator('.eyebrow').first()).toContainText('Full Stack');
-    await expect(page.locator('.lead')).toContainText(lang === 'es' ? 'sitios web' : 'websites');
+    await expect(page.locator('.lead')).toContainText(
+      lang === 'es' ? 'software empresarial' : 'enterprise software',
+    );
     await expect(page.locator('#contact h2 a')).toHaveAttribute(
       'href',
       /^mailto:agustinwojtyszyn99@gmail.com/,
@@ -24,11 +26,9 @@ test('bilingual full stack offer, contacts and privacy', async ({ page }) => {
       /linkedin.com\/in\/agustin-wojtyszyn/,
     );
     await expect(page.locator('a[href$="/privacidad"]').first()).toBeVisible();
-    await expect(page.locator('.collection a[href*="/work/"]')).toHaveCount(5);
-    await expect(page.locator('.collection a[href="/vida"]')).toHaveCount(1);
-    expect(await page.locator('main').innerText()).not.toMatch(
-      /ServiFood|EPSE|gestiQa|portfolio-evidence/i,
-    );
+    await expect(page.locator('.collection a[href*="/work/"]')).toHaveCount(4);
+    await expect(page.locator('#games .game-poster')).toHaveCount(1);
+    expect(await page.locator('main').innerText()).not.toMatch(/San Juan|EPSE|gestiQa|portfolio-evidence/i);
     for (const slug of ['paginas-web', 'aplicaciones-a-medida', 'automatizacion']) {
       await expect(page.locator('.offers a[href$="/' + slug + '"]')).toHaveCount(1);
     }

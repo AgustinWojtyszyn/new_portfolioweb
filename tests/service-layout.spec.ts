@@ -30,7 +30,7 @@ for (const lang of ['es', 'en'] as const) {
 
 test('service detail pages preserve information and contact links', async ({ page }) => {
   await page.goto('/es/servicios/paginas-web');
-  await expect(page.locator('h1')).toContainText('páginas web en San Juan');
+  await expect(page.locator('h1')).toContainText('páginas web a medida');
   await expect(page.getByRole('link', { name: 'Solicitar presupuesto' })).toHaveAttribute(
     'href',
     '/es#contact',

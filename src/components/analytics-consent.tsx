@@ -35,7 +35,9 @@ export function AnalyticsConsent({ lang, measurementId }: { lang: Language; meas
     const analytics = window as AnalyticsWindow;
     if (!document.getElementById('ga4-loader')) {
       analytics.dataLayer = analytics.dataLayer || [];
-      analytics.gtag = (...args: unknown[]) => { analytics.dataLayer?.push(args); };
+      analytics.gtag = (...args: unknown[]) => {
+        analytics.dataLayer?.push(args);
+      };
       analytics.gtag('js', new Date());
       const script = document.createElement('script');
       script.id = 'ga4-loader';
@@ -59,20 +61,35 @@ export function AnalyticsConsent({ lang, measurementId }: { lang: Language; meas
   }, [consent, validId]);
 
   const choose = (value: Consent) => {
-    try { localStorage.setItem(storageKey, value); } catch { /* Storage may be disabled. */ }
+    try {
+      localStorage.setItem(storageKey, value);
+    } catch {
+      /* Storage may be disabled. */
+    }
     setConsent(value);
   };
 
   if (!validId || consent !== 'unknown') return null;
-  return <aside className="seo-consent" role="region" aria-label={lang === 'es' ? 'Preferencias de estadísticas' : 'Analytics preferences'}>
-    <p>{lang === 'es'
-      ? '¿Me permitís medir visitas y uso de la web con Google Analytics para mejorar esta web? Es opcional.'
-      : 'May I use Google Analytics to understand visits and improve this site? This is optional.'}
-      {' '}<a href={'/' + lang + '/privacidad'}>{lang === 'es' ? 'Privacidad' : 'Privacy'}</a>
-    </p>
-    <div className="seo-consent-actions">
-      <button type="button" onClick={() => choose('accepted')}>{lang === 'es' ? 'Aceptar medición' : 'Accept analytics'}</button>
-      <button type="button" onClick={() => choose('declined')}>{lang === 'es' ? 'No, gracias' : 'No, thanks'}</button>
-    </div>
-  </aside>;
+  return (
+    <aside
+      className="seo-consent"
+      role="region"
+      aria-label={lang === 'es' ? 'Preferencias de estadísticas' : 'Analytics preferences'}
+    >
+      <p>
+        {lang === 'es'
+          ? '¿Me permites medir visitas y uso de la web con Google Analytics para mejorar esta web? Es opcional.'
+          : 'May I use Google Analytics to understand visits and improve this site? This is optional.'}{' '}
+        <a href={'/' + lang + '/privacidad'}>{lang === 'es' ? 'Privacidad' : 'Privacy'}</a>
+      </p>
+      <div className="seo-consent-actions">
+        <button type="button" onClick={() => choose('accepted')}>
+          {lang === 'es' ? 'Aceptar medición' : 'Accept analytics'}
+        </button>
+        <button type="button" onClick={() => choose('declined')}>
+          {lang === 'es' ? 'No, gracias' : 'No, thanks'}
+        </button>
+      </div>
+    </aside>
+  );
 }
