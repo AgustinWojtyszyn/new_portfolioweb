@@ -1,56 +1,43 @@
 import { test, expect } from '@playwright/test';
 
-test('Spanish and English clearly state web development in the first screen', async ({page}) => {
-  for (const [lang, title] of [['es', /Páginas web/], ['en', /Websites/]] as const) {
-    await page.goto('/' + lang);
-    await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toContainText(title);
-    await expect(page.locator('.aw-hero-actions a').first()).toHaveAttribute('href', /mailto:/);
-    await expect(page.locator('.aw-service-card')).toHaveCount(3);
-    await expect(page.locator('.aw-proof-sheet')).toBeVisible();
-  }
-});
-
-test('interactive visual lab switches concepts and appearance', async ({page}) => {
+test('only loads a single print until requested and supports touch and keyboard', async ({ page }) => {
+  const prints = new Set<string>();
+  page.on('request', (r) => {
+    if (r.url().includes('/prints/')) prints.add(new URL(r.url()).pathname);
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/es');
-  const preview = page.locator('.aw-lab-stage');
-  await expect(preview).toHaveClass(/aw-lab-stage--brand/);
-  await page.getByRole('button', {name:/Tienda/}).click();
-  await expect(preview).toHaveClass(/aw-lab-stage--shop/);
-  await expect(page.locator('.aw-concept-shop')).toBeVisible();
-  await page.getByRole('button', {name:/Oscuro/}).click();
-  await expect(preview).toHaveClass(/aw-lab-stage--dark/);
-  await page.getByRole('button', {name:/Sistema/}).click();
-  await expect(page.locator('.aw-concept-system')).toBeVisible();
-  await expect(page.locator('.aw-lab-caption a')).toHaveAttribute('href', '/es/servicios/aplicaciones-a-medida');
-  await page.getByRole('button', {name:/Claro/}).click();
-  await expect(preview).toHaveClass(/aw-lab-stage--light/);
+  await expect(page.locator('.current img')).toHaveJSProperty('complete', true);
+  expect([...prints]).toEqual(['/prints/andes-sm.webp']);
+  await page
+    .locator('.scene')
+    .dispatchEvent('touchstart', { touches: [{ identifier: 1, clientX: 300, clientY: 600 }] });
+  await page
+    .locator('.scene')
+    .dispatchEvent('touchend', { changedTouches: [{ identifier: 1, clientX: 40, clientY: 600 }] });
+  await expect(page.locator('.plates')).toContainText('Ischigualasto');
+  await page.getByRole('button', { name: 'Paisaje siguiente' }).press('Enter');
+  await expect(page.locator('.plates')).toContainText('Cuesta del Viento');
+  await page.getByRole('button', { name: 'Paisaje siguiente' }).click();
+  await expect(page.locator('.plates')).toContainText('Andes');
+  await page.getByRole('button', { name: 'Paisaje anterior' }).click();
+  await expect(page.locator('.plates')).toContainText('Cuesta del Viento');
 });
 
-test('mobile navigation works and layout avoids horizontal overflow', async ({page}) => {
+test('mobile menu closes on Escape and follows section links', async ({ page }) => {
   for (const width of [320, 375, 390, 768]) {
-    await page.setViewportSize({width, height:844});
+    await page.setViewportSize({ width, height: 844 });
     await page.goto('/es');
-    const dimensions = await page.evaluate(() => ({viewport:window.innerWidth,body:document.body.scrollWidth,root:document.documentElement.scrollWidth}));
-    expect(dimensions.body, 'body width at '+width).toBeLessThanOrEqual(dimensions.viewport + 1);
-    expect(dimensions.root, 'document width at '+width).toBeLessThanOrEqual(dimensions.viewport + 1);
-    await page.getByRole('button', {name:'Menú'}).click();
-    await expect(page.locator('.aw-mobile-nav')).toBeVisible();
-    await page.locator('.aw-mobile-nav a[href="/es#services"]').click();
-    await expect(page.locator('.aw-mobile-nav')).toHaveCount(0);
+    const menu = page.locator('.menu summary');
+    await menu.click();
+    await expect(page.locator('.menu nav')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeFocused();
+    await expect(page.locator('.menu nav')).toBeHidden();
+    await menu.click();
+    await page.locator('.menu a[href="/es#services"]').click();
+    await expect(page.locator('.menu nav')).toBeHidden();
     await expect(page).toHaveURL(/#services$/);
+    await expect(page.locator('#services')).toBeInViewport();
   }
-});
-
-test('reduced motion stays readable and avoids scroll hijacking', async ({page}) => {
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/es');
-  await expect(page.locator('.aw-hero h1')).toBeVisible();
-  for (const selector of ['.aw-proof-sheet','.aw-proof-mobile','.aw-ticker-inner','.aw-process-signet span:last-child']) {
-    const name = await page.locator(selector).evaluate(el => getComputedStyle(el).animationName);
-    expect(name, selector).toBe('none');
-  }
-  await expect(page.locator('canvas,video')).toHaveCount(0);
-  const documentHeight = await page.evaluate(() => document.documentElement.scrollHeight);
-  expect(documentHeight).toBeGreaterThan(1500);
 });

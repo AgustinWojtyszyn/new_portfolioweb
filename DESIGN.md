@@ -1,52 +1,22 @@
-# AW — Sistema visual vigente (noviembre de 2026)
+# AW · Estampas de San Juan
 
-## Objetivo
-El visitante debe comprender en la primera pantalla que Agustín Wojtyszyn diseña y desarrolla páginas web, tiendas digitales y aplicaciones a medida. La página demuestra el oficio, pero nunca oculta lo que se ofrece.
+La primera pantalla funciona como una estampa de la provincia donde trabaja Agustín. La firma AW, el nombre, el oficio y el enlace a proyectos tienen prioridad. El visitante puede recorrer Los Andes, Ischigualasto y Cuesta del Viento a su ritmo. Son interpretaciones gráficas de los paisajes, sin pretensión de precisión topográfica.
 
-## Dirección artística
-- Combinar superficies de tinta muy oscura con papel cálido y un acento verde lima. Es un estudio digital editorial, no un catálogo oscuro de esculturas abstractas.
-- La pieza emblemática es una composición original de una página web en escritorio y su adaptación móvil, sin barras de navegador ficticias, estadísticas o clientes inventados.
-- Tipografía Manrope Variable alojada con la aplicación y Georgia como contraste editorial, sin descargar tipografías de terceros en cada visita.
-- Reducir repetición de adornos, etiquetas en mayúsculas, estrellas y paneles simulados. Cada pantalla debe tener una composición útil.
-- Respetar la identidad del autor y la privacidad de aplicaciones empresariales. Los ejemplos ficticios son conceptos claramente identificados como demostraciones.
+## Composición
 
-## Experiencia y navegación
-- Encabezado compacto en dispositivos móviles, contacto disponible en el menú y en el contenido.
-- Tres demostraciones seleccionables (marca, tienda y sistema), con controles accesibles de vista clara y oscura.
-- Navegación real a servicios, privacidad, GitHub, LinkedIn y correo. Conservar español e inglés.
-- Variaciones de escala, fondo y composición entre secciones. Mantener claridad comercial y pocas llamadas a la acción bien situadas.
+- Papel cálido #f7f5ee, tinta #191916 y bermellón #fa4725. El acento enlaza el punto del monograma, los títulos y el sol. Para botones con texto claro se usa un rojo más oscuro.
+- DM Sans variable para títulos y lectura. IBM Plex Mono para datos y rótulos. Ambas se sirven con la aplicación.
+- En teléfono, la estampa queda bajo el texto. En escritorio, la pendiente deja espacio para el nombre a la izquierda.
+- Las seis portadas de proyectos son estudios geométricos construidos en SVG. Cada página de caso mantiene su estampa durante la transición en navegadores compatibles.
+- Las imágenes de public/prints contienen una zona transparente para desplazar el sol detrás del relieve. Se entrega una variante de 800 píxeles hasta 600 píxeles de ancho de pantalla. Cada nueva escena se carga bajo demanda.
 
-## Adaptación
-- Nada de desplazamiento horizontal. Usar overflow-x: clip en html y body, contenedores centrados y columnas minmax(0,1fr).
-- Comprobar 320, 360, 375, 390, 393, 412, 414, 430, 600, 700, 768, 1024, 1280, 1440 y 1920 píxeles.
-- En móvil ningún elemento del encabezado debe superponerse ni salirse, y el botón de consulta debe permanecer visible sin recorrer toda la página.
-- Interacciones táctiles de 44 px o más, foco visible, contenido accesible sin JavaScript y movimiento opcional bajo prefers-reduced-motion.
+## Interacción
 
-## Rendimiento
-Sin WebGL obligatorio, vídeos decorativos, audio automático, desplazamiento interceptado ni dependencias de animación nuevas. Preferir CSS nativo, transiciones de transform/opacity y una galería de estado local en React.
+Los botones de paisaje admiten teclado y el gesto horizontal respeta el desplazamiento vertical y el zoom. La animación de las portadas se vincula al desplazamiento nativo. Con movimiento reducido se desactivan las transiciones y el paralaje. Sin JavaScript siguen disponibles el menú, los casos, las preguntas frecuentes y el correo.
 
-## Referencias estudiadas; sin copiar código ni identidad
-- Hallmark y tema Studio: https://github.com/Nutlope/hallmark
-- Impeccable: https://github.com/pbakaus/impeccable
-- Lume Studio Next: https://github.com/haramishra/lume-studio-next
-- Vercel Web Interface Guidelines: https://github.com/vercel-labs/web-interface-guidelines
-- Michael Kolesidis, portafolio creativo de código abierto (referencia de interacción, no assets): https://github.com/michaelkolesidis/michaelkolesidis.com
+## Referencias de interacción
 
-## Archivos activos
-- src/sections/cinema-home.tsx — portada y secuencia comercial actual.
-- src/components/navigation.tsx — barra y menú móvil.
-- src/components/live-showcase.tsx — demostraciones interactivas.
-- src/app/studio-showcase.css — estructura visual.
-- src/app/studio-refinement.css — refinamientos visuales y adaptación de pantallas.
-- src/app/studio-detail.css — páginas de servicios y privacidad.
-- tests/mobile-visual-regression.spec.ts — protección contra cortes en celular.
-Los antiguos estilos y componentes de cine permanecen en el repositorio como historial, pero no se importan en la experiencia principal.
+- [Dennis Snellenberg](https://dennissnellenberg.com/) por la jerarquía entre identidad, trabajo y contacto.
+- [Bruno Simon](https://bruno-simon.com/) por la relación entre exploración y modalidad de entrada.
 
-## Barreras de calidad
-npm ci
-npm run lint
-npm run typecheck
-npm run build
-npm run test:e2e
-
-Estas pruebas se tienen que ejecutar, junto con capturas reales móviles y de escritorio. Un commit aceptado por GitHub no equivale a validación visual o funcional.
+Los motivos, las ilustraciones y el código de la portada se realizaron para este sitio.
